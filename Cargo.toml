@@ -1,0 +1,26 @@
+[package]
+name = "wtoml"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "_core"
+# "cdylib" builds the Python extension module; "rlib" enables `cargo test`.
+crate-type = [
+    "cdylib",
+    "rlib",
+]
+
+[features]
+# Enabled by maturin for Python extension builds; disabled by default so `cargo test` links libpython.
+extension-module = [
+    "pyo3/extension-module",
+]
+
+[dependencies]
+# "abi3-py39" targets the Python stable ABI (minimum Python 3.9).
+pyo3 = { version = "0.28.2", features = [
+    "abi3-py39",
+] }
+thiserror = "2.0.21"
+toml = "1.2.3"

@@ -1,0 +1,18 @@
+#!define base_lr = 0.001
+#!define batch_size = 32
+#!define width_exp = 8
+#!define run_tag = "default"
+#!script ./helpers.py
+
+[meta]
+run_name = "${format_name(run_tag, batch_size)}"
+artifact_dir = "${path('outputs', meta.run_name)}"
+
+[model]
+hidden_size = "${hidden_dim(width_exp)}"
+dropout = "${0.1 if model.hidden_size >= 512 else 0.0}"
+
+[train]
+batch_size = "${batch_size}"
+lr = "${scale_lr(base_lr, train.batch_size)}"
+resume_from = "null"

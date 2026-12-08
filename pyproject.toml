@@ -1,0 +1,72 @@
+[project]
+name = "wtoml"
+version = "0.1.0"
+description = "Enhanced single-file TOML parser and serializer powered by Rust and Python"
+readme = "README.md"
+authors = [
+    { name = "windlx", email = "1418043337@qq.com" },
+]
+requires-python = ">=3.14"
+dependencies = [
+]
+
+[dependency-groups]
+dev = [
+    "maturin>=1.0,<2.0",
+    "mypy>=1.15",
+    "pytest>=8.0",
+    "ruff>=0.9",
+]
+
+[tool.maturin]
+module-name = "wtoml._core"
+python-packages = [
+    "wtoml",
+]
+python-source = "src"
+features = [
+    "extension-module",
+]
+
+[tool.uv]
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "src/**/*.rs" },
+    { file = "Cargo.toml" },
+    { file = "Cargo.lock" },
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+src = [
+    "src",
+    "tests",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "UP",
+    "B",
+    "SIM",
+]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+mypy_path = "src"
+warn_unreachable = true
+
+[tool.pytest.ini_options]
+testpaths = [
+    "tests",
+]
+
+[build-system]
+requires = [
+    "maturin>=1.0,<2.0",
+]
+build-backend = "maturin"
