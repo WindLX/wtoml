@@ -1,12 +1,12 @@
 [project]
 name = "wtoml"
-version = "0.1.0"
+version = "0.1.1"
 description = "Enhanced single-file TOML parser and serializer powered by Rust and Python"
 readme = "README.md"
 authors = [
     { name = "windlx", email = "1418043337@qq.com" },
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.12"
 dependencies = [
 ]
 
@@ -38,7 +38,7 @@ cache-keys = [
 
 [tool.ruff]
 line-length = 100
-target-version = "py314"
+target-version = "py312"
 src = [
     "src",
     "tests",
@@ -55,7 +55,7 @@ select = [
 ]
 
 [tool.mypy]
-python_version = "3.14"
+python_version = "3.12"
 strict = true
 mypy_path = "src"
 warn_unreachable = true
