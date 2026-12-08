@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import subprocess
 from pathlib import Path
 
 # Strict X.Y.Z semantic version pattern (optionally accepting a leading 'v' on input).
@@ -95,8 +96,13 @@ def main() -> int:
     cargo_old, _ = update_toml_section_version(root / "Cargo.toml", "package", version)
     pyproject_old, _ = update_toml_section_version(root / "pyproject.toml", "project", version)
 
+    # Refresh lockfiles so workspace package versions stay in sync.
+    subprocess.run(["uv", "lock"], cwd=root, check=True)
+    subprocess.run(["cargo", "update", "--workspace", "--offline"], cwd=root, check=True)
+
     print(f"Cargo.toml:     {cargo_old} -> {version}")
     print(f"pyproject.toml: {pyproject_old} -> {version}")
+    print("Lockfiles:      uv.lock and Cargo.lock updated")
     return 0
 
 

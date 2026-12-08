@@ -181,7 +181,7 @@ just build                # 重新编译安装 wtoml._core
 just fmt                  # 格式化 Rust 与 Python 代码
 just check                # 运行 cargo fmt/clippy、ruff 与 mypy --strict 检查
 just test                 # 运行 Rust 单元测试与 pytest 回归测试
-just set-version 0.2.0    # 一键同步更新 Cargo.toml 与 pyproject.toml 版本号
+just set-version 0.2.0    # 一键同步更新 Cargo.toml、pyproject.toml、uv.lock 与 Cargo.lock 版本号
 ```
 
 ### 发布到 GitHub Release 与 PyPI
@@ -197,7 +197,7 @@ just set-version 0.2.0    # 一键同步更新 Cargo.toml 与 pyproject.toml 版
 
 ```bash
 just set-version 0.2.0
-git add Cargo.toml pyproject.toml
+git add Cargo.toml Cargo.lock pyproject.toml uv.lock
 git commit -m "chore(release): bump version to 0.2.0"
 git tag v0.2.0
 git push origin main --tags
