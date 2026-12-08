@@ -1,6 +1,6 @@
 [project]
 name = "wtoml"
-version = "0.1.1"
+version = "0.1.2"
 description = "Enhanced single-file TOML parser and serializer powered by Rust and Python"
 readme = "README.md"
 authors = [
