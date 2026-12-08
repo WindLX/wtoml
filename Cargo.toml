@@ -12,9 +12,11 @@ crate-type = [
 ]
 
 [features]
-# Enabled by maturin for Python extension builds; disabled by default so `cargo test` links libpython.
+# Enabled by maturin for Python extension builds; `generate-import-lib` allows
+# building Windows abi3 wheels without requiring a matching Python interpreter.
 extension-module = [
     "pyo3/extension-module",
+    "pyo3/generate-import-lib",
 ]
 
 [dependencies]
