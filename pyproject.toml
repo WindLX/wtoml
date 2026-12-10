@@ -4,7 +4,7 @@ version = "0.1.2"
 description = "Enhanced single-file TOML parser and serializer powered by Rust and Python"
 readme = "README.md"
 authors = [
-    { name = "windlx", email = "1418043337@qq.com" },
+    { name = "windlx" },
 ]
 requires-python = ">=3.12"
 dependencies = [
